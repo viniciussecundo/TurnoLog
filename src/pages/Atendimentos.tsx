@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Atendimento, AtendimentoFormData, Turno } from '@/types';
-import { getAtendimentos, updateAtendimento, deleteAtendimento, duplicateAtendimento } from '@/lib/store';
+import { getAtendimentos, updateAtendimento, deleteAtendimento, duplicateAtendimento, getSupervisorByTurno } from '@/lib/store';
 import { AtendimentoCard } from '@/components/AtendimentoCard';
 import { AtendimentoForm } from '@/components/AtendimentoForm';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Calendar, Filter, Wrench, Zap } from 'lucide-react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
@@ -64,10 +63,10 @@ export default function Atendimentos() {
   const mecanica = filtered.filter(a => a.area === 'mecanica');
   const eletrica = filtered.filter(a => a.area === 'eletrica');
 
-  // Get unique supervisors for display
-  const getSupervisor = (items: Atendimento[]) => {
-    const supervisors = [...new Set(items.map(a => a.supervisor))];
-    return supervisors.join(', ') || 'N/A';
+  // Get supervisor for current turno from config
+  const getSupervisor = (turno: Turno | 'todos') => {
+    if (turno === 'todos') return 'Vários';
+    return getSupervisorByTurno(turno);
   };
 
   const displayDate = format(new Date(filterDate + 'T12:00:00'), "dd/MM/yyyy", { locale: ptBR });
@@ -111,7 +110,7 @@ export default function Atendimentos() {
           <Wrench className="h-4 w-4" />
           <span>ATENDIMENTO TURNO {displayTurno} – MECÂNICA/VULCANIZAÇÃO</span>
           <span className="ml-auto font-normal text-xs opacity-80">
-            {displayDate} | Supervisor: {getSupervisor(mecanica)}
+            {displayDate} | Supervisor: {getSupervisor(filterTurno)}
           </span>
         </div>
         
@@ -140,7 +139,7 @@ export default function Atendimentos() {
           <Zap className="h-4 w-4" />
           <span>ATENDIMENTO TURNO {displayTurno} – ELÉTRICA/AUTOMAÇÃO</span>
           <span className="ml-auto font-normal text-xs opacity-80">
-            {displayDate} | Supervisor: {getSupervisor(eletrica)}
+            {displayDate} | Supervisor: {getSupervisor(filterTurno)}
           </span>
         </div>
         

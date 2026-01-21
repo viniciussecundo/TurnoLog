@@ -69,6 +69,11 @@ export default {
           foreground: "hsl(var(--electrical-foreground))",
           light: "hsl(var(--electrical-light))",
         },
+        impact: {
+          DEFAULT: "hsl(var(--impact))",
+          foreground: "hsl(var(--impact-foreground))",
+          light: "hsl(var(--impact-light))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

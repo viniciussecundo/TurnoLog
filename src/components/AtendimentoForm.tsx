@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Atendimento, AtendimentoFormData, Area, Turno } from '@/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,38 +6,42 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { X, Plus, Save } from 'lucide-react';
+import { Switch } from '@/components/ui/switch';
+import { X, Plus, Save, AlertTriangle } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface AtendimentoFormProps {
   initialData?: Atendimento;
   onSubmit: (data: AtendimentoFormData) => void;
   onCancel?: () => void;
   isEditing?: boolean;
+  isExternal?: boolean; // Para uso por colaboradores externos
 }
 
 const getTodayDate = () => {
   return new Date().toISOString().split('T')[0];
 };
 
-export function AtendimentoForm({ initialData, onSubmit, onCancel, isEditing }: AtendimentoFormProps) {
+export function AtendimentoForm({ initialData, onSubmit, onCancel, isEditing, isExternal }: AtendimentoFormProps) {
   const [formData, setFormData] = useState<AtendimentoFormData>({
     data: initialData?.data || getTodayDate(),
     turno: initialData?.turno || 'A',
     area: initialData?.area || 'mecanica',
-    supervisor: initialData?.supervisor || '',
+    impacto: initialData?.impacto || false,
     p: initialData?.p || '',
     mod: initialData?.mod || 'MM',
     equip: initialData?.equip || '',
     descricao: initialData?.descricao || '',
     inicio: initialData?.inicio || '',
     fim: initialData?.fim || '',
+    notas: initialData?.notas || '',
     om: initialData?.om || '',
     participantes: initialData?.participantes || [],
   });
 
   const [novoParticipante, setNovoParticipante] = useState('');
 
-  const handleChange = (field: keyof AtendimentoFormData, value: string) => {
+  const handleChange = (field: keyof AtendimentoFormData, value: string | boolean) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
@@ -64,14 +68,44 @@ export function AtendimentoForm({ initialData, onSubmit, onCancel, isEditing }: 
   };
 
   return (
-    <Card className="w-full max-w-3xl mx-auto">
+    <Card className={cn(
+      'w-full max-w-3xl mx-auto',
+      formData.impacto && 'border-impact border-2'
+    )}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
+          {formData.impacto && <AlertTriangle className="h-5 w-5 text-impact" />}
           {isEditing ? 'Editar Atendimento' : 'Registrar Novo Atendimento'}
+          {isExternal && <span className="text-xs font-normal text-muted-foreground ml-2">(Registro Colaborador)</span>}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Impacto Switch */}
+          <div className={cn(
+            'flex items-center justify-between p-4 rounded-lg border-2 transition-colors',
+            formData.impacto ? 'bg-impact-light border-impact' : 'bg-muted/50 border-transparent'
+          )}>
+            <div className="space-y-0.5">
+              <Label htmlFor="impacto" className={cn(
+                'text-base font-medium',
+                formData.impacto && 'text-impact'
+              )}>
+                Impactou o Processo?
+              </Label>
+              <p className="text-sm text-muted-foreground">
+                {formData.impacto 
+                  ? 'Atendimento causou parada ou impacto na produção (requer NOTAS)' 
+                  : 'Atendimento sem impacto no processo (requer OM)'}
+              </p>
+            </div>
+            <Switch
+              id="impacto"
+              checked={formData.impacto}
+              onCheckedChange={(checked) => handleChange('impacto', checked)}
+            />
+          </div>
+
           {/* Row 1: Data, Turno, Área */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-2">
@@ -111,18 +145,8 @@ export function AtendimentoForm({ initialData, onSubmit, onCancel, isEditing }: 
             </div>
           </div>
 
-          {/* Row 2: Supervisor, P, MOD */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="supervisor">Supervisor</Label>
-              <Input
-                id="supervisor"
-                value={formData.supervisor}
-                onChange={(e) => handleChange('supervisor', e.target.value)}
-                placeholder="Nome do supervisor"
-                required
-              />
-            </div>
+          {/* Row 2: P, MOD */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="p">P</Label>
               <Input
@@ -147,7 +171,7 @@ export function AtendimentoForm({ initialData, onSubmit, onCancel, isEditing }: 
             </div>
           </div>
 
-          {/* Row 3: EQUIP, OM */}
+          {/* Row 3: EQUIP, NOTAS ou OM */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="equip">Equipamento</Label>
@@ -159,15 +183,32 @@ export function AtendimentoForm({ initialData, onSubmit, onCancel, isEditing }: 
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="om">Ordem de Manutenção (OM)</Label>
-              <Input
-                id="om"
-                value={formData.om}
-                onChange={(e) => handleChange('om', e.target.value)}
-                placeholder="Ex: 40003857002"
-              />
-            </div>
+            {formData.impacto ? (
+              <div className="space-y-2">
+                <Label htmlFor="notas" className="text-impact font-medium">
+                  NOTAS (Obrigatório para impacto)
+                </Label>
+                <Input
+                  id="notas"
+                  value={formData.notas || ''}
+                  onChange={(e) => handleChange('notas', e.target.value)}
+                  placeholder="Ex: NT-2025-001"
+                  className="border-impact focus-visible:ring-impact"
+                  required
+                />
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <Label htmlFor="om">Ordem de Manutenção (OM)</Label>
+                <Input
+                  id="om"
+                  value={formData.om || ''}
+                  onChange={(e) => handleChange('om', e.target.value)}
+                  placeholder="Ex: 40003857002"
+                  required
+                />
+              </div>
+            )}
           </div>
 
           {/* Row 4: Descrição */}
@@ -245,7 +286,10 @@ export function AtendimentoForm({ initialData, onSubmit, onCancel, isEditing }: 
 
           {/* Actions */}
           <div className="flex gap-3 pt-4 border-t">
-            <Button type="submit" className="flex-1">
+            <Button type="submit" className={cn(
+              'flex-1',
+              formData.impacto && 'bg-impact hover:bg-impact/90'
+            )}>
               <Save className="h-4 w-4 mr-2" />
               {isEditing ? 'Salvar Alterações' : 'Registrar Atendimento'}
             </Button>
