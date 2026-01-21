@@ -1,96 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Industrial Design System - Clean & Functional */
+    --background: 220 14% 96%;
+    --foreground: 220 20% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 220 20% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 20% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary - Industrial Blue */
+    --primary: 215 70% 45%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - Steel Gray */
+    --secondary: 220 10% 88%;
+    --secondary-foreground: 220 20% 25%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 220 10% 85%;
+    --accent-foreground: 220 20% 20%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Destructive - Alert Red */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Success - Industrial Green */
+    --success: 145 60% 38%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Caution Yellow */
+    --warning: 45 95% 50%;
+    --warning-foreground: 220 20% 15%;
+
+    /* Area Colors */
+    --mechanical: 25 85% 55%;
+    --mechanical-foreground: 0 0% 100%;
+    --mechanical-light: 25 85% 95%;
+
+    --electrical: 215 75% 50%;
+    --electrical-foreground: 0 0% 100%;
+    --electrical-light: 215 75% 95%;
+
+    --border: 220 15% 85%;
+    --input: 220 15% 90%;
+    --ring: 215 70% 45%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Sidebar */
+    --sidebar-background: 220 20% 18%;
+    --sidebar-foreground: 220 10% 90%;
+    --sidebar-primary: 215 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 25%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 28%;
+    --sidebar-ring: 215 70% 55%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 220 20% 10%;
+    --foreground: 220 10% 92%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 220 18% 14%;
+    --card-foreground: 220 10% 92%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 18% 14%;
+    --popover-foreground: 220 10% 92%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 215 70% 55%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 220 15% 22%;
+    --secondary-foreground: 220 10% 85%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 220 15% 22%;
+    --accent-foreground: 220 10% 90%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --success: 145 55% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 90% 48%;
+    --warning-foreground: 220 20% 10%;
+
+    --mechanical: 25 80% 50%;
+    --mechanical-foreground: 0 0% 100%;
+    --mechanical-light: 25 50% 18%;
+
+    --electrical: 215 70% 55%;
+    --electrical-foreground: 0 0% 100%;
+    --electrical-light: 215 40% 18%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 20%;
+    --ring: 215 70% 55%;
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 220 10% 90%;
+    --sidebar-primary: 215 70% 55%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 215 70% 55%;
   }
 }
 
@@ -100,6 +128,64 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .card-mechanical {
+    @apply border-l-4 border-l-mechanical bg-mechanical-light/30;
+  }
+
+  .card-electrical {
+    @apply border-l-4 border-l-electrical bg-electrical-light/30;
+  }
+
+  .section-header {
+    @apply text-sm font-semibold uppercase tracking-wider px-4 py-2 rounded-md;
+  }
+
+  .section-header-mechanical {
+    @apply section-header bg-mechanical text-mechanical-foreground;
+  }
+
+  .section-header-electrical {
+    @apply section-header bg-electrical text-electrical-foreground;
+  }
+
+  .chip {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .chip-default {
+    @apply chip bg-secondary text-secondary-foreground;
+  }
+
+  .chip-success {
+    @apply chip bg-success/15 text-success;
+  }
+
+  .chip-warning {
+    @apply chip bg-warning/15 text-warning-foreground;
+  }
+
+  .chip-primary {
+    @apply chip bg-primary/10 text-primary;
+  }
+
+  .time-badge {
+    @apply font-mono text-sm bg-muted px-2 py-1 rounded;
+  }
+
+  .equipment-tag {
+    @apply font-mono font-semibold text-primary bg-primary/10 px-2 py-1 rounded;
+  }
+
+  .om-tag {
+    @apply font-mono text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded;
   }
 }
