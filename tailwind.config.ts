@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'monospace'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -46,6 +50,24 @@ export default {
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
+        },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))",
+        },
+        mechanical: {
+          DEFAULT: "hsl(var(--mechanical))",
+          foreground: "hsl(var(--mechanical-foreground))",
+          light: "hsl(var(--mechanical-light))",
+        },
+        electrical: {
+          DEFAULT: "hsl(var(--electrical))",
+          foreground: "hsl(var(--electrical-foreground))",
+          light: "hsl(var(--electrical-light))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
