@@ -51,6 +51,11 @@
     --electrical-foreground: 0 0% 100%;
     --electrical-light: 215 75% 95%;
 
+    /* Impact Colors - Red for process impact */
+    --impact: 0 75% 50%;
+    --impact-foreground: 0 0% 100%;
+    --impact-light: 0 75% 95%;
+
     --border: 220 15% 85%;
     --input: 220 15% 90%;
     --ring: 215 70% 45%;
@@ -107,6 +112,11 @@
     --electrical-foreground: 0 0% 100%;
     --electrical-light: 215 40% 18%;
 
+    /* Impact Colors - Red for process impact */
+    --impact: 0 70% 45%;
+    --impact-foreground: 0 0% 100%;
+    --impact-light: 0 50% 18%;
+
     --border: 220 15% 22%;
     --input: 220 15% 20%;
     --ring: 215 70% 55%;
@@ -143,6 +153,14 @@
 
   .card-electrical {
     @apply border-l-4 border-l-electrical bg-electrical-light/30;
+  }
+
+  .card-impact {
+    @apply border-l-4 border-l-impact bg-impact-light/40;
+  }
+
+  .card-impact .text-foreground {
+    @apply text-impact font-medium;
   }
 
   .section-header {

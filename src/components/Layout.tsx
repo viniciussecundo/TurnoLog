@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ClipboardList, LayoutGrid, MessageSquare, Plus } from 'lucide-react';
+import { ClipboardList, LayoutGrid, MessageSquare, Plus, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface LayoutProps {
@@ -10,6 +10,7 @@ const navItems = [
   { path: '/registrar', label: 'Registrar', icon: Plus },
   { path: '/', label: 'Atendimentos', icon: LayoutGrid },
   { path: '/reservas', label: 'Reservas', icon: MessageSquare },
+  { path: '/configuracoes', label: 'Config', icon: Settings },
 ];
 
 export function Layout({ children }: LayoutProps) {

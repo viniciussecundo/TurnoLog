@@ -1,7 +1,7 @@
 import { Atendimento } from '@/types';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Copy, Pencil, Trash2, Clock, User } from 'lucide-react';
+import { Copy, Pencil, Trash2, Clock, User, AlertTriangle, FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface AtendimentoCardProps {
@@ -13,18 +13,36 @@ interface AtendimentoCardProps {
 
 export function AtendimentoCard({ atendimento, onEdit, onDelete, onDuplicate }: AtendimentoCardProps) {
   const isMecanica = atendimento.area === 'mecanica';
+  const hasImpact = atendimento.impacto;
 
   return (
     <Card className={cn(
       'transition-all hover:shadow-md',
-      isMecanica ? 'card-mechanical' : 'card-electrical'
+      hasImpact 
+        ? 'card-impact' 
+        : isMecanica 
+          ? 'card-mechanical' 
+          : 'card-electrical'
     )}>
       <CardHeader className="pb-2">
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
+            {hasImpact && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-impact text-impact-foreground text-xs font-semibold">
+                <AlertTriangle className="h-3 w-3" />
+                IMPACTO
+              </span>
+            )}
             <span className="equipment-tag">{atendimento.equip}</span>
             <span className="chip-default">{atendimento.mod}</span>
-            <span className="om-tag">OM: {atendimento.om}</span>
+            {hasImpact && atendimento.notas ? (
+              <span className="inline-flex items-center gap-1 om-tag bg-impact/10 text-impact border border-impact/30">
+                <FileText className="h-3 w-3" />
+                NOTAS: {atendimento.notas}
+              </span>
+            ) : atendimento.om && (
+              <span className="om-tag">OM: {atendimento.om}</span>
+            )}
           </div>
           {atendimento.p && (
             <span className="chip-warning font-semibold">P: {atendimento.p}</span>
@@ -33,7 +51,10 @@ export function AtendimentoCard({ atendimento, onEdit, onDelete, onDuplicate }: 
       </CardHeader>
       
       <CardContent className="space-y-3">
-        <p className="text-sm leading-relaxed text-foreground">
+        <p className={cn(
+          'text-sm leading-relaxed',
+          hasImpact ? 'text-impact font-medium' : 'text-foreground'
+        )}>
           {atendimento.descricao}
         </p>
         
@@ -45,7 +66,10 @@ export function AtendimentoCard({ atendimento, onEdit, onDelete, onDuplicate }: 
             <span className="time-badge">{atendimento.fim || '—'}</span>
           </div>
           {atendimento.total && (
-            <span className="chip-success font-mono">
+            <span className={cn(
+              'font-mono',
+              hasImpact ? 'chip bg-impact/15 text-impact font-semibold' : 'chip-success'
+            )}>
               Total: {atendimento.total}
             </span>
           )}

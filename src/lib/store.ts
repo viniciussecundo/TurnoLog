@@ -1,8 +1,9 @@
 // Simple in-memory store with localStorage persistence
-import { Atendimento, Reserva, AtendimentoFormData, ReservaStatus } from '@/types';
+import { Atendimento, Reserva, AtendimentoFormData, ReservaStatus, ConfiguracaoSistema } from '@/types';
 
 const ATENDIMENTOS_KEY = 'manutencao_atendimentos';
 const RESERVAS_KEY = 'manutencao_reservas';
+const CONFIG_KEY = 'manutencao_config';
 
 // Helpers
 function generateId(): string {
@@ -25,6 +26,27 @@ function calculateTotal(inicio: string, fim: string): string {
   const minutes = totalMinutes % 60;
   
   return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+}
+
+// Configurações
+export function getConfig(): ConfiguracaoSistema {
+  const stored = localStorage.getItem(CONFIG_KEY);
+  return stored ? JSON.parse(stored) : {
+    supervisores: {
+      turnoA: '',
+      turnoB: '',
+      turnoC: '',
+    }
+  };
+}
+
+export function saveConfig(config: ConfiguracaoSistema): void {
+  localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+}
+
+export function getSupervisorByTurno(turno: 'A' | 'B' | 'C'): string {
+  const config = getConfig();
+  return config.supervisores[`turno${turno}`] || 'N/A';
 }
 
 // Atendimentos
