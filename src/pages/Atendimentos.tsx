@@ -1,21 +1,36 @@
-import { useState, useEffect } from 'react';
-import { Atendimento, AtendimentoFormData, Turno } from '@/types';
-import { getAtendimentos, updateAtendimento, deleteAtendimento, duplicateAtendimento, getSupervisorByTurno } from '@/lib/store';
-import { AtendimentoCard } from '@/components/AtendimentoCard';
-import { AtendimentoForm } from '@/components/AtendimentoForm';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
-import { Calendar, Filter, Wrench, Zap } from 'lucide-react';
-import { toast } from 'sonner';
-import { format } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
+import { useState, useEffect } from "react";
+import { Atendimento, AtendimentoFormData, Turno } from "@/types";
+import {
+  getAtendimentos,
+  updateAtendimento,
+  deleteAtendimento,
+  duplicateAtendimento,
+  getSupervisorByTurno,
+} from "@/lib/store";
+import { AtendimentoCard } from "@/components/AtendimentoCard";
+import { AtendimentoForm } from "@/components/AtendimentoForm";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Calendar, Filter, Wrench, Zap } from "lucide-react";
+import { toast } from "sonner";
+import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 
 export default function Atendimentos() {
   const [atendimentos, setAtendimentos] = useState<Atendimento[]>([]);
-  const [editingAtendimento, setEditingAtendimento] = useState<Atendimento | null>(null);
-  const [filterDate, setFilterDate] = useState(new Date().toISOString().split('T')[0]);
-  const [filterTurno, setFilterTurno] = useState<Turno | 'todos'>('todos');
+  const [editingAtendimento, setEditingAtendimento] =
+    useState<Atendimento | null>(null);
+  const [filterDate, setFilterDate] = useState(
+    new Date().toISOString().split("T")[0],
+  );
+  const [filterTurno, setFilterTurno] = useState<Turno | "todos">("todos");
 
   const loadAtendimentos = () => {
     setAtendimentos(getAtendimentos());
@@ -32,45 +47,47 @@ export default function Atendimentos() {
   const handleUpdate = (data: AtendimentoFormData) => {
     if (editingAtendimento) {
       updateAtendimento(editingAtendimento.id, data);
-      toast.success('Atendimento atualizado!');
+      toast.success("Atendimento atualizado!");
       loadAtendimentos();
       setEditingAtendimento(null);
     }
   };
 
   const handleDelete = (id: string) => {
-    if (confirm('Deseja realmente excluir este atendimento?')) {
+    if (confirm("Deseja realmente excluir este atendimento?")) {
       deleteAtendimento(id);
-      toast.success('Atendimento excluído');
+      toast.success("Atendimento excluído");
       loadAtendimentos();
     }
   };
 
   const handleDuplicate = (id: string) => {
     duplicateAtendimento(id);
-    toast.success('Atendimento duplicado!');
+    toast.success("Atendimento duplicado!");
     loadAtendimentos();
   };
 
   // Filter atendimentos
-  const filtered = atendimentos.filter(a => {
+  const filtered = atendimentos.filter((a) => {
     const matchDate = a.data === filterDate;
-    const matchTurno = filterTurno === 'todos' || a.turno === filterTurno;
+    const matchTurno = filterTurno === "todos" || a.turno === filterTurno;
     return matchDate && matchTurno;
   });
 
   // Separate by area
-  const mecanica = filtered.filter(a => a.area === 'mecanica');
-  const eletrica = filtered.filter(a => a.area === 'eletrica');
+  const mecanica = filtered.filter((a) => a.area === "mecanica");
+  const eletrica = filtered.filter((a) => a.area === "eletrica");
 
   // Get supervisor for current turno from config
-  const getSupervisor = (turno: Turno | 'todos') => {
-    if (turno === 'todos') return 'Vários';
+  const getSupervisor = (turno: Turno | "todos") => {
+    if (turno === "todos") return "Vários";
     return getSupervisorByTurno(turno);
   };
 
-  const displayDate = format(new Date(filterDate + 'T12:00:00'), "dd/MM/yyyy", { locale: ptBR });
-  const displayTurno = filterTurno === 'todos' ? 'TODOS' : filterTurno;
+  const displayDate = format(new Date(filterDate + "T12:00:00"), "dd/MM/yyyy", {
+    locale: ptBR,
+  });
+  const displayTurno = filterTurno === "todos" ? "TODOS" : filterTurno;
 
   return (
     <div className="space-y-6">
@@ -90,15 +107,19 @@ export default function Atendimentos() {
           />
         </div>
         <div className="w-36">
-          <Select value={filterTurno} onValueChange={(v) => setFilterTurno(v as Turno | 'todos')}>
+          <Select
+            value={filterTurno}
+            onValueChange={(v) => setFilterTurno(v as Turno | "todos")}
+          >
             <SelectTrigger>
               <SelectValue placeholder="Turno" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="todos">Todos os turnos</SelectItem>
-              <SelectItem value="A">Turno A</SelectItem>
-              <SelectItem value="B">Turno B</SelectItem>
-              <SelectItem value="C">Turno C</SelectItem>
+              <SelectItem value="A">Turno A (Dia)</SelectItem>
+              <SelectItem value="B">Turno B (Dia)</SelectItem>
+              <SelectItem value="C">Turno C (Noite)</SelectItem>
+              <SelectItem value="D">Turno D (Noite)</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -113,14 +134,14 @@ export default function Atendimentos() {
             {displayDate} | Supervisor: {getSupervisor(filterTurno)}
           </span>
         </div>
-        
+
         {mecanica.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground bg-mechanical-light/20 rounded-lg border border-dashed">
             Nenhum atendimento de Mecânica para esta data/turno
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {mecanica.map(atendimento => (
+            {mecanica.map((atendimento) => (
               <AtendimentoCard
                 key={atendimento.id}
                 atendimento={atendimento}
@@ -142,14 +163,14 @@ export default function Atendimentos() {
             {displayDate} | Supervisor: {getSupervisor(filterTurno)}
           </span>
         </div>
-        
+
         {eletrica.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground bg-electrical-light/20 rounded-lg border border-dashed">
             Nenhum atendimento de Elétrica para esta data/turno
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
-            {eletrica.map(atendimento => (
+            {eletrica.map((atendimento) => (
               <AtendimentoCard
                 key={atendimento.id}
                 atendimento={atendimento}
@@ -163,7 +184,10 @@ export default function Atendimentos() {
       </section>
 
       {/* Edit Dialog */}
-      <Dialog open={!!editingAtendimento} onOpenChange={() => setEditingAtendimento(null)}>
+      <Dialog
+        open={!!editingAtendimento}
+        onOpenChange={() => setEditingAtendimento(null)}
+      >
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           {editingAtendimento && (
             <AtendimentoForm
