@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { ReservaForm } from '@/components/ReservaForm';
-import { Reserva, Area } from '@/types';
-import { saveReserva } from '@/lib/store';
-import { CheckCircle, MessageSquare } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState } from "react";
+import { ReservaForm } from "@/components/ReservaForm";
+import { Reserva } from "@/types";
+import { saveReserva } from "@/lib/store";
+import { CheckCircle, MessageSquare } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function ColaboradorReserva() {
   const [saved, setSaved] = useState(false);
 
-  const handleSubmit = (data: Omit<Reserva, 'id' | 'criadoEm' | 'status'>) => {
+  const handleSubmit = (data: Omit<Reserva, "id" | "criadoEm" | "status">) => {
     saveReserva({
       ...data,
-      status: 'aberta',
+      status: "aberta",
     });
     setSaved(true);
   };
@@ -31,7 +31,8 @@ export default function ColaboradorReserva() {
           </div>
           <h2 className="text-2xl font-bold">Reserva Solicitada!</h2>
           <p className="text-muted-foreground">
-            Sua solicitação de reserva foi registrada e será analisada pela equipe.
+            Sua solicitação de reserva foi registrada e será analisada pela
+            equipe.
           </p>
           <Button onClick={handleNovo} className="mt-4">
             Fazer Nova Solicitação
@@ -50,7 +51,9 @@ export default function ColaboradorReserva() {
           </div>
           <div>
             <h1 className="font-semibold">Solicitar Reserva</h1>
-            <p className="text-xs text-muted-foreground">Portal do Colaborador</p>
+            <p className="text-xs text-muted-foreground">
+              Portal do Colaborador - Manutenção
+            </p>
           </div>
         </div>
       </header>

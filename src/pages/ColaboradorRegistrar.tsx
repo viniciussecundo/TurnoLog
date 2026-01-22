@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { AtendimentoForm } from '@/components/AtendimentoForm';
-import { AtendimentoFormData } from '@/types';
-import { saveAtendimento } from '@/lib/store';
-import { CheckCircle, Wrench } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState } from "react";
+import { AtendimentoForm } from "@/components/AtendimentoForm";
+import { AtendimentoFormData } from "@/types";
+import { saveAtendimento } from "@/lib/store";
+import { CheckCircle, ClipboardList } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function ColaboradorRegistrar() {
   const [saved, setSaved] = useState(false);
@@ -43,11 +43,13 @@ export default function ColaboradorRegistrar() {
       <header className="border-b bg-card">
         <div className="container mx-auto px-4 py-4 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Wrench className="h-5 w-5" />
+            <ClipboardList className="h-5 w-5" />
           </div>
           <div>
             <h1 className="font-semibold">Registro de Atendimento</h1>
-            <p className="text-xs text-muted-foreground">Portal do Colaborador</p>
+            <p className="text-xs text-muted-foreground">
+              Portal do Colaborador - Manutenção
+            </p>
           </div>
         </div>
       </header>
